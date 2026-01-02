@@ -31,6 +31,7 @@ except:
 turtle.hideturtle()
 turtle.speed(0)
 turtle.penup()
+turtle.tracer(False)
 
 cell_turtles = []
 cell_data = []
@@ -57,6 +58,7 @@ def initGame(height, width, pixelsize, data):
             t.goto((b - int(width/2) ) *(pixelsize+2), (-a + int(height/2) ) *(pixelsize+2))
             rowTurtles.append(t)
         cell_turtles.append(rowTurtles)
+    turtle.update()
 
 
 def displayUpdate():
@@ -71,6 +73,7 @@ def displayUpdate():
                 cell_turtles[a][b].color("light gray")
             else:
                 cell_turtles[a][b].color("black")
+    turtle.update()
     
 
 def readCell(x, y): # must say that cells off the board are dead, as well as reading from the data
